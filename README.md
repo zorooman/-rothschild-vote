@@ -1,2 +1,22 @@
-# -rothschild-vote
-ROTHSCHILD VOTE - Discord voting bot with image polls, live results, and @everyone notifications for RedM servers.
+# ROTHSCHILD VOTE
+
+بوت ديسكورد لتصويت اختيار اسم سيرفر RedM من الصور الثلاث الأصلية.
+
+## الأوامر
+- `/poll` — ينشر التصويت في نفس الروم مع `@everyone` وثلاث صور وثلاثة أزرار.
+- `/close-poll` — يغلق التصويت ويعلن النتيجة.
+
+التصويت بلا مدة محددة. كل عضو لديه صوت واحد، ويمكنه تغيير اختياره قبل إغلاق التصويت. الأوامر متاحة للإداريين فقط.
+
+## تشغيله على Railway
+1. أنشئ تطبيقاً وبوتاً من Discord Developer Portal، ثم ادعُ البوت إلى السيرفر مع صلاحيات `Send Messages`, `Embed Links`, `Attach Files`, `Use Slash Commands`, و`Mention Everyone`.
+2. ارفع محتويات هذا المجلد إلى مستودع GitHub.
+3. أنشئ مشروع Railway واربطه بالمستودع.
+4. أضف متغيرات البيئة:
+   - `DISCORD_TOKEN` = توكن البوت (لا ترسله لأحد).
+   - `CLIENT_ID` = Application ID من صفحة General Information في Developer Portal.
+5. شغّل الخدمة. بعد تسجيل الدخول ستُسجّل أوامر `/poll` و`/close-poll`.
+6. في ديسكورد استخدم `/poll` داخل الروم الذي تريد نشر التصويت فيه.
+
+## ملاحظة
+ملف `poll-data.json` يُنشأ تلقائياً لحفظ الأصوات. إذا كان Railway يستخدم تخزيناً مؤقتاً، أضف Volume حتى لا تضيع الأصوات عند إعادة تشغيل الخدمة.
